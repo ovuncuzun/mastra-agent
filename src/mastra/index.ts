@@ -7,15 +7,38 @@ import { MastraCompositeStore } from '@mastra/core/storage';
 import { Observability, MastraStorageExporter, MastraPlatformExporter, SensitiveDataFilter } from '@mastra/observability';
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { contentWorkflow, aiContentWorkflow, parallelAnalysisWorkflow, conditionalWorkflow } from './workflows/content-workflow';
+import { projectKickoffWorkflow } from './workflows/project-kickoff-workflow';
+import { platformOpsWorkflow } from './workflows/platform-ops-workflow';
+import { documentIngestWorkflow } from './workflows/document-ingest-workflow';
 import { weatherAgent } from './agents/weather-agent';
 import { financialAgent } from './agents/financial-agent';
 import { memoryAgent } from './agents';
 import { contentAgent } from './agents/content-agent';
+import { projectFactoryAgent } from './agents/project-factory-agent';
+import { platformOpsAgent } from './agents/platform-ops-agent';
+import { knowledgeBaseAgent } from './agents/knowledge-base-agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
 
 export const mastra = new Mastra({
-  workflows: { weatherWorkflow, contentWorkflow, aiContentWorkflow, parallelAnalysisWorkflow, conditionalWorkflow },
-  agents: { weatherAgent, financialAgent, memoryAgent, contentAgent },
+  workflows: {
+    weatherWorkflow,
+    contentWorkflow,
+    aiContentWorkflow,
+    parallelAnalysisWorkflow,
+    conditionalWorkflow,
+    projectKickoffWorkflow,
+    platformOpsWorkflow,
+    documentIngestWorkflow,
+  },
+  agents: {
+    weatherAgent,
+    financialAgent,
+    memoryAgent,
+    contentAgent,
+    projectFactoryAgent,
+    platformOpsAgent,
+    knowledgeBaseAgent,
+  },
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
