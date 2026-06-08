@@ -17,6 +17,9 @@ import { contentAgent } from './agents/content-agent';
 import { projectFactoryAgent } from './agents/project-factory-agent';
 import { platformOpsAgent } from './agents/platform-ops-agent';
 import { knowledgeBaseAgent } from './agents/knowledge-base-agent';
+import { statelessDemoAgent } from './agents/stateless-demo-agent';
+import { shortTermMemoryAgent } from './agents/short-term-memory-agent';
+import { semanticWorkingMemoryAgent } from './agents/semantic-working-memory-agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
 
 export const mastra = new Mastra({
@@ -38,6 +41,9 @@ export const mastra = new Mastra({
     projectFactoryAgent,
     platformOpsAgent,
     knowledgeBaseAgent,
+    statelessDemoAgent,
+    shortTermMemoryAgent,
+    semanticWorkingMemoryAgent,
   },
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
   storage: new MastraCompositeStore({

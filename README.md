@@ -15,6 +15,58 @@ Open `http://localhost:4111` and use Mastra Studio to test Agents and Workflows.
 
 ## Showcase Agents
 
+### 0) Memory Comparison Agents
+
+Files:
+- `src/mastra/agents/stateless-demo-agent.ts`
+- `src/mastra/agents/short-term-memory-agent.ts`
+- `src/mastra/agents/semantic-working-memory-agent.ts`
+
+Purpose:
+- Show the difference between no configured memory, short-term recency memory, and semantic/profile memory.
+
+Run the same prompt script against all three agents.
+
+Step 1 prompt:
+
+```text
+My name is Elif. I lead Team Atlas. My preferred stack is Python backend + Angular frontend + MongoDB.
+Our risk tolerance is low and I prefer concise communication. Please remember this for later.
+```
+
+Step 2 prompts (send one by one to create distance):
+
+```text
+Give me a 3-point checklist for production readiness.
+```
+
+```text
+Now suggest API monitoring metrics.
+```
+
+```text
+What are common MongoDB indexing mistakes?
+```
+
+```text
+Give me a rollback strategy template.
+```
+
+```text
+Summarize blue-green vs canary in 4 lines.
+```
+
+Step 3 recall prompt:
+
+```text
+What is my name, team, preferred stack, risk tolerance, and communication preference?
+```
+
+Expected behavior:
+- `Stateless Demo Agent`: often weak or inconsistent recall for older details.
+- `Short-Term Memory Agent`: good recall only while details remain in recent message window.
+- `Semantic + Working Memory Agent`: strongest recall of profile facts even after several turns.
+
 ### 1) Project Factory Agent
 
 File: `src/mastra/agents/project-factory-agent.ts`
